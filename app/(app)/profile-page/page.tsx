@@ -8,12 +8,11 @@ import {
   Trash2,
   User,
   Mail,
-  AlertTriangle,
   Coins,
   CreditCard,
-  Sparkles,
   ChevronDown,
   ChevronUp,
+  Camera,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -82,7 +81,7 @@ export default function ProfilePage() {
   };
 
   const handleProfileUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>,
+    e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = e.target.files?.[0];
 
@@ -152,42 +151,39 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <Spinner className="w-8 h-8 text-slate-500" />
+      <div className="flex items-center justify-center min-h-[50vh]">
+        <Spinner className="w-6 h-6 text-primary" />
       </div>
     );
   }
 
-  const usagePercent = credits > 0 ? (creditUsed / credits) * 100 : 0;
+  const usagePercent = credits > 0 ? Math.min(100, (creditUsed / credits) * 100) : 0;
   const isHighUsage = usagePercent >= 80;
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">
-          Profile Settings
+    <div className="max-w-4xl mx-auto space-y-8">
+      <div className="space-y-1.5 pb-6 border-b border-border">
+        <h1 className="font-serif text-4xl sm:text-5xl font-normal tracking-[-0.02em] text-foreground">
+          Profile <em className="italic">settings</em>
         </h1>
-        <p className="text-slate-600 dark:text-slate-400 text-sm">
-          Manage your account information, credit transactions, and preferences
+        <p className="text-sm text-muted-foreground">
+          Manage your account details, credit balance, and billing history.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {/* Personal Information */}
-        <Card className="h-fit border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+      <div className="grid gap-5 md:grid-cols-2">
+        <Card className="h-fit">
           <CardHeader>
-            <CardTitle className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-              Personal Information
-            </CardTitle>
-            <CardDescription className="text-xs text-slate-500 dark:text-slate-400">
-              Your personal details and contact info
+            <CardTitle>Personal Information</CardTitle>
+            <CardDescription>
+              Your profile photo and account details
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="flex flex-col items-center sm:flex-row sm:items-start gap-6">
+            <div className="flex flex-col items-center sm:flex-row sm:items-start gap-5">
               <div
                 onClick={handleAvatarClick}
-                className="relative cursor-pointer group rounded-full"
+                className="relative cursor-pointer group rounded-full shrink-0"
               >
                 <input
                   type="file"
@@ -196,7 +192,7 @@ export default function ProfilePage() {
                   accept="image/*"
                   className="hidden"
                 />
-                <Avatar className="w-24 h-24 border-2 border-slate-100 dark:border-slate-800 transition-all duration-300 group-hover:scale-105 group-hover:shadow-md">
+                <Avatar className="w-20 h-20 border border-border">
                   {profilePic ? (
                     <AvatarImage
                       src={getProfileImageUrl(profilePic, {
@@ -208,59 +204,40 @@ export default function ProfilePage() {
                   ) : (
                     <AvatarImage src="/avatar.png" alt="Default Avatar" />
                   )}
-                  <AvatarFallback className="text-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+                  <AvatarFallback className="text-xl">
                     {name?.[0]?.toUpperCase() ||
                       email?.[0]?.toUpperCase() ||
                       "U"}
                   </AvatarFallback>
                 </Avatar>
 
-                {/* Hover overlay with camera icon */}
-                <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-white"
-                  >
-                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-                    <circle cx="12" cy="13" r="3" />
-                  </svg>
+                <div className="absolute inset-0 bg-foreground/45 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Camera className="h-5 w-5 text-background" />
                 </div>
 
                 {isUploading && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-full z-10">
-                    <Spinner className="w-6 h-6 text-white" />
+                  <div className="absolute inset-0 flex items-center justify-center bg-foreground/60 rounded-full z-10">
+                    <Spinner className="w-5 h-5 text-background" />
                   </div>
                 )}
               </div>
 
-              <div className="space-y-4 w-full">
-                <div className="space-y-2">
-                  <Label className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">
-                    Full Name
-                  </Label>
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                    <User className="w-5 h-5 text-slate-400 dark:text-slate-500" />
-                    <span className="text-slate-900 dark:text-slate-100 font-medium">
+              <div className="space-y-4 w-full min-w-0">
+                <div className="space-y-1.5">
+                  <Label>Full Name</Label>
+                  <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-md bg-background border border-border">
+                    <User className="w-4 h-4 text-muted-foreground shrink-0" />
+                    <span className="text-sm text-foreground truncate">
                       {name || "Not set"}
                     </span>
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <Label className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">
-                    Email Address
-                  </Label>
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                    <Mail className="w-5 h-5 text-slate-400 dark:text-slate-500" />
-                    <span className="text-slate-900 dark:text-slate-100 font-medium truncate">
+                <div className="space-y-1.5">
+                  <Label>Email Address</Label>
+                  <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-md bg-background border border-border">
+                    <Mail className="w-4 h-4 text-muted-foreground shrink-0" />
+                    <span className="text-sm text-foreground truncate">
                       {email}
                     </span>
                   </div>
@@ -270,57 +247,45 @@ export default function ProfilePage() {
           </CardContent>
         </Card>
 
-        {/* Credits Balance Card */}
-        <Card className="h-fit border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 dark:bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
+        <Card className="h-fit">
           <CardHeader className="pb-4">
-            <div className="flex items-center justify-between">
-              <CardTitle className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-slate-100">
-                Credits Balance
-              </CardTitle>
-              <Badge
-                variant="secondary"
-                className="bg-slate-100 text-slate-850 dark:bg-slate-800 dark:text-slate-200 font-semibold border border-slate-200/50 dark:border-slate-700/50"
-              >
-                Active
-              </Badge>
+            <div className="flex items-center justify-between gap-2">
+              <CardTitle>Credits Balance</CardTitle>
+              <Badge variant="secondary">Active</Badge>
             </div>
-            <CardDescription className="text-xs text-slate-500 dark:text-slate-400">
-              Monitor and purchase credits to continue processing media
+            <CardDescription>
+              Track your remaining credits and purchase top-ups
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-100 dark:border-slate-800/80 space-y-4">
-              <div className="flex justify-between items-center">
+          <CardContent className="space-y-5">
+            <div className="rounded-md border border-border bg-background p-4 space-y-4">
+              <div className="flex items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                     Available Credits
                   </span>
-                  <div className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 flex items-baseline gap-1">
+                  <div className="font-serif text-4xl font-normal text-foreground leading-none flex items-baseline gap-1.5">
                     {Math.max(0, credits - creditUsed)}
-                    <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
-                      / {credits} remaining
+                    <span className="font-mono text-[11px] text-muted-foreground">
+                      / {credits} total
                     </span>
                   </div>
                 </div>
-                <div className="w-12 h-12 rounded-full bg-indigo-50 dark:bg-indigo-950/40 flex items-center justify-center border border-indigo-100 dark:border-indigo-900/40 shadow-sm">
-                  <CreditCard className="w-5 h-5 text-indigo-650 dark:text-indigo-400" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-card text-primary shrink-0">
+                  <Coins className="h-4 w-4" />
                 </div>
               </div>
 
-              {/* Progress bar */}
               <div className="space-y-2">
-                <div className="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400">
-                  <span>Usage: {usagePercent.toFixed(0)}%</span>
+                <div className="flex justify-between font-mono text-[11px] text-muted-foreground">
+                  <span>{usagePercent.toFixed(0)}% used</span>
                   <span>{creditUsed} used</span>
                 </div>
-                <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                <div className="w-full bg-secondary rounded-full h-1.5 overflow-hidden">
                   <div
                     className={cn(
                       "h-full rounded-full transition-all duration-500 ease-out",
-                      isHighUsage
-                        ? "bg-red-500 dark:bg-red-650"
-                        : "bg-emerald-500 dark:bg-emerald-600",
+                      isHighUsage ? "bg-destructive" : "bg-primary"
                     )}
                     style={{ width: `${usagePercent}%` }}
                   />
@@ -329,30 +294,30 @@ export default function ProfilePage() {
             </div>
 
             <Button
-              className="w-full py-6 font-bold text-sm tracking-wide rounded-xl cursor-pointer bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-700 shadow-md shadow-indigo-500/10 dark:shadow-indigo-950/30 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
+              className="w-full"
               onClick={() => router.push("/subscription")}
             >
+              <CreditCard className="h-4 w-4" />
               Buy Credits
             </Button>
           </CardContent>
         </Card>
 
-        {/* Transaction History */}
-        <Card className="md:col-span-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+        <Card className="md:col-span-2">
           <CardHeader
             className={cn(
               "pb-4 flex flex-row items-center justify-between space-y-0 gap-4",
               isHistoryExpanded &&
                 transactions.length > 0 &&
-                "border-b border-slate-100 dark:border-slate-800/80",
+                "border-b border-border"
             )}
           >
             <div className="space-y-1">
-              <CardTitle className="text-lg font-semibold flex items-center gap-2 text-slate-900 dark:text-slate-100">
-                <CreditCard className="w-5 h-5 text-slate-700 dark:text-slate-300" />
+              <CardTitle className="flex items-center gap-2">
+                <CreditCard className="h-4 w-4 text-muted-foreground" />
                 Transaction History
               </CardTitle>
-              <CardDescription className="text-xs text-slate-500 dark:text-slate-400">
+              <CardDescription>
                 Review your previous credit purchases and payments
               </CardDescription>
             </div>
@@ -361,16 +326,16 @@ export default function ProfilePage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setIsHistoryExpanded(!isHistoryExpanded)}
-                className="flex items-center gap-1.5 border-slate-200 text-slate-900 dark:text-slate-100 dark:border-slate-800 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer font-semibold shrink-0"
+                className="shrink-0"
               >
                 {isHistoryExpanded ? (
                   <>
-                    Hide <ChevronUp className="w-4 h-4" />
+                    Hide <ChevronUp className="h-3.5 w-3.5" />
                   </>
                 ) : (
                   <>
                     Show ({transactions.length}){" "}
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown className="h-3.5 w-3.5" />
                   </>
                 )}
               </Button>
@@ -379,15 +344,15 @@ export default function ProfilePage() {
 
           {!isHistoryExpanded || transactions.length === 0 ? (
             transactions.length === 0 && (
-              <CardContent className="p-0">
+              <CardContent className="p-0 border-t border-border">
                 <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
-                  <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-full mb-3 border border-slate-100 dark:border-slate-800/60">
-                    <Coins className="w-6 h-6 text-slate-400 dark:text-slate-500" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-background text-muted-foreground mb-3">
+                    <Coins className="h-4 w-4" />
                   </div>
-                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-200">
+                  <p className="text-sm font-medium text-foreground">
                     No transactions yet
                   </p>
-                  <p className="text-xs text-slate-400 dark:text-slate-500 mt-1 max-w-xs">
+                  <p className="text-xs text-muted-foreground mt-1 max-w-xs">
                     When you purchase credits, your transaction history will
                     appear here.
                   </p>
@@ -396,74 +361,67 @@ export default function ProfilePage() {
             )
           ) : (
             <CardContent className="p-0">
-              <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <div className="divide-y divide-border">
                 {transactions.map((tx) => (
                   <div
                     key={tx.id}
-                    className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors hover:bg-slate-50/50 dark:hover:bg-slate-950/30"
+                    className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-background/70 transition-colors"
                   >
-                    <div className="flex items-start gap-4">
-                      <div className="p-2 bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400 rounded-lg hidden sm:flex items-center justify-center">
-                        <Coins className="w-4 h-4" />
+                    <div className="flex items-start gap-3.5 min-w-0">
+                      <div className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-primary">
+                        <Coins className="h-4 w-4" />
                       </div>
-                      <div className="space-y-1">
+                      <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-bold text-slate-900 dark:text-white text-base">
+                          <span className="text-sm font-medium text-foreground">
                             {tx.credits} Credits Purchased
                           </span>
-                          <span
-                            className={cn(
-                              "text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider",
-                              tx.status === "captured" ||
-                                tx.status === "success"
-                                ? "bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-450 border border-emerald-100 dark:border-emerald-900/30"
+                          <Badge
+                            variant={
+                              tx.status === "captured" || tx.status === "success"
+                                ? "secondary"
                                 : tx.status === "pending"
-                                  ? "bg-amber-50 dark:bg-amber-955/20 text-amber-600 dark:text-amber-450 border border-amber-100 dark:border-amber-900/30"
-                                  : "bg-red-50 dark:bg-red-955/20 text-red-600 dark:text-red-450 border border-red-100 dark:border-red-900/30",
-                            )}
+                                  ? "outline"
+                                  : "destructive"
+                            }
+                            className="uppercase text-[10px]"
                           >
                             {tx.status === "captured" ? "Success" : tx.status}
-                          </span>
+                          </Badge>
                         </div>
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400 dark:text-slate-500">
-                          <span>
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-muted-foreground">
+                          <span className="truncate">
                             ID:{" "}
-                            <code className="font-mono text-[11px] bg-slate-550 dark:bg-slate-950 px-1 py-0.5 rounded border border-slate-100 dark:border-slate-800">
+                            <code className="bg-background px-1.5 py-0.5 rounded border border-border text-foreground">
                               {tx.paymentId || tx.razorpayOrderId}
                             </code>
                           </span>
-                          <span className="hidden sm:inline text-slate-200 dark:border-slate-800">
-                            •
-                          </span>
+                          <span className="hidden sm:inline text-border">•</span>
                           <span>
-                            {new Date(tx.createdAt).toLocaleDateString(
-                              "en-IN",
-                              {
-                                day: "2-digit",
-                                month: "short",
-                                year: "numeric",
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              },
-                            )}
+                            {new Date(tx.createdAt).toLocaleDateString("en-IN", {
+                              day: "2-digit",
+                              month: "short",
+                              year: "numeric",
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })}
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100 dark:border-slate-800/80">
-                      {/* Mobile Only Label */}
-                      <span className="sm:hidden text-xs text-slate-500 uppercase font-semibold tracking-wider">
+                    <div className="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-border shrink-0">
+                      <span className="sm:hidden font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                         Amount Paid
                       </span>
                       <div className="text-right">
-                        <span className="text-lg font-bold text-slate-900 dark:text-white">
+                        <span className="font-mono text-sm font-medium text-foreground">
                           ₹
                           {(tx.amount / 100).toLocaleString("en-IN", {
                             minimumFractionDigits: 2,
                           })}
                         </span>
-                        <span className="text-[10px] text-slate-450 dark:text-slate-500 block uppercase font-bold tracking-wider">
+                        <span className="font-mono text-[10px] text-muted-foreground block uppercase">
                           INR
                         </span>
                       </div>
@@ -475,59 +433,54 @@ export default function ProfilePage() {
           )}
         </Card>
 
-        {/* Account Deletion */}
-        <Card className="border-red-100 dark:border-red-900/20 shadow-sm md:col-span-2">
+        <Card className="border-destructive/30 md:col-span-2">
           <CardHeader className="pb-4">
-            <div className="flex items-center gap-2 text-red-600 dark:text-red-400">
-              <CardTitle className="text-lg font-semibold">
-                Danger Zone
-              </CardTitle>
-            </div>
-            <CardDescription className="text-xs text-slate-500 dark:text-slate-400">
-              Irreversible account actions
-            </CardDescription>
+            <CardTitle className="text-destructive">Danger Zone</CardTitle>
+            <CardDescription>Irreversible account actions</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="space-y-6">
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+            <div className="space-y-5">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 Deleting your account will permanently remove all your data,
-                including uploaded images and preferences. This action cannot be
+                including uploaded media and preferences. This action cannot be
                 undone.
               </p>
 
               {!showDeletePrompt ? (
                 <Button
                   variant="destructive"
-                  className="w-full sm:w-auto font-semibold"
+                  className="w-full sm:w-auto"
                   onClick={() => setShowDeletePrompt(true)}
                 >
-                  <Trash2 className="w-4 h-4 mr-2" />
+                  <Trash2 className="h-4 w-4" />
                   Delete Account
                 </Button>
               ) : (
-                <div className="space-y-4 p-4 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-100 dark:border-red-900/30">
+                <div className="space-y-4 p-4 rounded-md bg-destructive/5 border border-destructive/25">
                   <div className="space-y-2">
-                    <Label className="text-sm font-medium text-red-800 dark:text-red-300">
+                    <Label className="text-destructive normal-case tracking-normal font-sans text-xs font-medium">
                       Type{" "}
-                      <span className="font-bold">"Delete my account"</span> to
-                      confirm
+                      <span className="font-mono font-semibold">
+                        &quot;Delete my account&quot;
+                      </span>{" "}
+                      to confirm
                     </Label>
                     <Input
                       type="text"
-                      className="bg-white dark:bg-slate-950 border-red-200 dark:border-red-900/50 focus-visible:ring-red-500"
+                      className="border-destructive/30 focus-visible:border-destructive focus-visible:ring-destructive/20"
                       placeholder="Delete my account"
                       value={confirmationText}
                       onChange={(e) => setConfirmationText(e.target.value)}
                     />
                   </div>
-                  <div className="flex flex-col sm:flex-row gap-3">
+                  <div className="flex flex-col sm:flex-row gap-2.5">
                     <Button
                       variant="destructive"
-                      className={`flex-1 font-semibold ${
-                        confirmationText !== "Delete my account"
-                          ? "cursor-not-allowed"
-                          : "cursor-pointer"
-                      }`}
+                      className={cn(
+                        "flex-1",
+                        confirmationText !== "Delete my account" &&
+                          "cursor-not-allowed"
+                      )}
                       onClick={handleDeleteAccount}
                       disabled={
                         confirmationText !== "Delete my account" || isDeleting
@@ -535,7 +488,7 @@ export default function ProfilePage() {
                     >
                       {isDeleting ? (
                         <>
-                          <Spinner className="w-4 h-4 mr-2" />
+                          <Spinner className="h-4 w-4" />
                           Deleting...
                         </>
                       ) : (
@@ -543,8 +496,8 @@ export default function ProfilePage() {
                       )}
                     </Button>
                     <Button
-                      variant="ghost"
-                      className="flex-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
+                      variant="outline"
+                      className="flex-1"
                       onClick={() => {
                         setShowDeletePrompt(false);
                         setConfirmationText("");

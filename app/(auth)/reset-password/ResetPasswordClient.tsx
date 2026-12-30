@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import axios from "axios";
 import { toast } from "sonner";
 import Link from "next/link";
@@ -15,14 +15,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 
 export default function ResetPasswordClient() {
   const searchParams = useSearchParams();
@@ -67,28 +59,22 @@ export default function ResetPasswordClient() {
 
   if (!token) {
     return (
-      <div className="flex w-full items-center justify-center p-4">
-        <div className="w-full max-w-[400px] space-y-8">
-          <div className="flex flex-col items-center space-y-2 text-center">
-            <div className="mx-auto w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mb-2">
-              <AlertCircle className="h-6 w-6 text-red-600 dark:text-red-400" />
-            </div>
-            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-              Invalid or Expired Link
+      <div className="w-full max-w-[400px]">
+        <div className="rounded-lg border border-border bg-card p-6 sm:p-8 space-y-6 text-center">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-md border border-border bg-destructive/10 text-destructive">
+            <AlertCircle className="h-5 w-5" />
+          </div>
+          <div className="space-y-2">
+            <h1 className="font-serif text-3xl font-normal tracking-[-0.02em] text-foreground">
+              Invalid or <em className="italic">expired</em> link
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-muted-foreground">
               The password reset link is invalid or has expired.
             </p>
           </div>
-          
-          <div className="pt-4">
-            <Button 
-              asChild 
-              className="w-full h-11 rounded-xl  text-white font-medium shadow-sm transition-all"
-            >
-              <Link href="/forgot-password">Request New Link</Link>
-            </Button>
-          </div>
+          <Button asChild className="w-full">
+            <Link href="/forgot-password">Request New Link</Link>
+          </Button>
         </div>
       </div>
     );
@@ -96,104 +82,94 @@ export default function ResetPasswordClient() {
 
   if (success) {
     return (
-      <div className="flex w-full items-center justify-center p-4">
-        <div className="w-full max-w-[400px] space-y-8">
-          <div className="flex flex-col items-center space-y-2 text-center">
-            <div className="mx-auto w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-2">
-              <CheckCircle2 className="h-6 w-6 text-green-600 dark:text-green-400" />
-            </div>
-            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-              Password Reset Complete
+      <div className="w-full max-w-[400px]">
+        <div className="rounded-lg border border-border bg-card p-6 sm:p-8 space-y-6 text-center">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-primary">
+            <CheckCircle2 className="h-5 w-5" />
+          </div>
+          <div className="space-y-2">
+            <h1 className="font-serif text-3xl font-normal tracking-[-0.02em] text-foreground">
+              Password <em className="italic">updated</em>
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-muted-foreground">
               Your password has been successfully updated.
             </p>
           </div>
-          
-          <div className="pt-4">
-            <Button 
-              asChild 
-              className="w-full h-11 rounded-xl bg-[#849aef] hover:bg-[#6e85e5] text-white font-medium shadow-sm transition-all"
-            >
-              <Link href="/sign-in">Continue to Sign In</Link>
-            </Button>
-          </div>
+          <Button asChild className="w-full">
+            <Link href="/sign-in">Continue to Sign In</Link>
+          </Button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex w-full items-center justify-center p-4">
-      <div className="w-full max-w-[400px] space-y-8">
-        <div className="flex flex-col items-center space-y-2 text-center">
-          <div className="flex items-center gap-1 mb-2">
-            <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-              FrameFlow<span className="text-blue-500">.</span>
-            </h1>
-          </div>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Choose a new strong password
+    <div className="w-full max-w-[400px]">
+      <div className="rounded-lg border border-border bg-card p-6 sm:p-8 space-y-6">
+        <div className="space-y-1.5 text-center">
+          <h1 className="font-serif text-4xl font-normal tracking-[-0.02em] text-foreground">
+            New <em className="italic">password</em>
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Choose a strong password for your account
           </p>
         </div>
 
-        <div className="space-y-6">
-          <form onSubmit={handleReset} className="space-y-4">
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300 ml-1">New Password</Label>
-              <div className="relative">
-                <Input
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="h-11 rounded-xl pr-10 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 focus:ring-blue-500 focus:border-blue-500 shadow-sm"
-                  placeholder="Enter new password"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
-                >
-                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                </button>
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300 ml-1">Confirm Password</Label>
+        <form onSubmit={handleReset} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="new-password">New Password</Label>
+            <div className="relative">
               <Input
+                id="new-password"
                 type={showPassword ? "text" : "password"}
-                value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
-                className="h-11 rounded-xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 focus:ring-blue-500 focus:border-blue-500 shadow-sm"
-                placeholder="Confirm new password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="pr-10"
+                placeholder="Enter new password"
                 required
               />
-            </div>
-
-            <div className="pt-2">
-              <Button 
-                type="submit" 
-                className="w-full h-11 rounded-xl dark:text-black text-white font-medium shadow-sm transition-all" 
-                disabled={loading}
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
               >
-                {loading ? "Resetting..." : "Reset Password"}
-              </Button>
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
             </div>
-          </form>
+          </div>
 
-          <p className="text-center text-sm text-slate-500 dark:text-slate-400">
-            <Link 
-              href="/sign-in" 
-              className="inline-flex items-center font-medium text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Sign In
-            </Link>
-          </p>
-        </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="confirm-password">Confirm Password</Label>
+            <Input
+              id="confirm-password"
+              type={showPassword ? "text" : "password"}
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              placeholder="Confirm new password"
+              required
+            />
+          </div>
+
+          <Button type="submit" className="w-full" disabled={loading}>
+            {loading ? "Resetting..." : "Reset Password"}
+          </Button>
+        </form>
       </div>
+
+      <p className="mt-5 text-center">
+        <Link
+          href="/sign-in"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to Sign In
+        </Link>
+      </p>
     </div>
   );
 }

@@ -4,15 +4,14 @@ import React, { useState } from "react";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { 
-  Check, 
-  Sparkles, 
-  Coins, 
-  ShieldCheck, 
+import {
+  Check,
+  Coins,
+  ShieldCheck,
   CreditCard,
-  Zap
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 import axios from "axios";
 
@@ -27,7 +26,6 @@ const plans = [
       "10 Premium Credits",
       "High quality image enhancements",
       "Background removal & change",
-
     ],
     popular: false,
     color: "bg-slate-900 text-white dark:bg-slate-800"
@@ -67,11 +65,9 @@ const plans = [
 
 function SubscriptionPage() {
   const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
-  const [userName, setUserName] = useState<string>("John Doe"); 
-  const [userEmail, setUserEmail] = useState<string>("john.doe@example.com"); 
+  const [userName, setUserName] = useState<string>("John Doe");
+  const [userEmail, setUserEmail] = useState<string>("john.doe@example.com");
   const router = useRouter();
-
-  
 
   const handlePayment = async (planId: string, amount: number) => {
     const user = await axios.get("/api/authcheck");
@@ -79,11 +75,10 @@ function SubscriptionPage() {
     setUserEmail(user.data.email);
     setLoadingPlan(planId);
     try {
-      // Get order details from backend (amount in paise)
       const response = await fetch("/api/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: amount * 100 }), 
+        body: JSON.stringify({ amount: amount * 100 }),
       });
 
       if (!response.ok) {
@@ -92,7 +87,6 @@ function SubscriptionPage() {
 
       const order = await response.json();
 
-      // Configure Razorpay Payment options
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_API_KEY,
         amount: order.amount,
@@ -134,7 +128,7 @@ function SubscriptionPage() {
           email: userEmail,
         },
         theme: {
-          color: "#4F46E5", 
+          color: "#6558F5",
         },
         modal: {
           ondismiss: () => {
@@ -143,7 +137,6 @@ function SubscriptionPage() {
         }
       };
 
-      //  Launch Checkout
       const rzp = new (window as any).Razorpay(options);
       rzp.open();
     } catch (error: any) {
@@ -156,118 +149,105 @@ function SubscriptionPage() {
 
   return (
     <>
-      {/* Load Razorpay SDK Script */}
-      <Script 
-        src="https://checkout.razorpay.com/v1/checkout.js" 
+      <Script
+        src="https://checkout.razorpay.com/v1/checkout.js"
         strategy="lazyOnload"
       />
 
-      <div className="space-y-8 max-w-6xl mx-auto py-4">
-        {/* Header section */}
-        <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-550/10 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
-            <Coins className="w-3.5 h-3.5" />
-            Pricing Plans
+      <div className="space-y-10 max-w-5xl mx-auto">
+        <div className="text-center space-y-3 pb-6 border-b border-border">
+          <div className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+            <Coins className="h-3.5 w-3.5 text-primary" />
+            Credit Packages
           </div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-5xl">
-            Get More Credits
+          <h1 className="font-serif text-4xl sm:text-5xl font-normal tracking-[-0.02em] text-foreground">
+            Simple, transparent <em className="italic">credits</em>
           </h1>
-          <p className="text-slate-650 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            Upgrade your credit balance to process high-resolution images, remove backgrounds, and compress videos instantly.
+          <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto">
+            Top up your balance with one-time packages to process images, remove
+            backgrounds, and compress videos.
           </p>
         </div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
           {plans.map((plan) => (
             <div
               key={plan.id}
               className={cn(
-                "relative flex flex-col justify-between p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl",
-                plan.popular 
-                  ? plan.color
-                  : "bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 border-slate-200 dark:border-slate-800"
+                "relative flex flex-col justify-between rounded-lg border bg-card p-6 sm:p-7 transition-colors",
+                plan.popular
+                  ? "border-primary"
+                  : "border-border hover:border-foreground/20"
               )}
             >
               {plan.popular && (
-                <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 flex items-center gap-1 px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold tracking-wide uppercase">
-                   Popular
+                <div className="absolute -top-2.5 left-6 rounded-md bg-primary px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-primary-foreground">
+                  Popular
                 </div>
               )}
 
               <div className="space-y-6">
-                <div>
-                  <h3 className="text-xl font-bold">{plan.name}</h3>
-                  <p className={cn(
-                    "text-sm mt-1.5",
-                    plan.popular ? "text-indigo-200" : "text-slate-500 dark:text-slate-400"
-                  )}>
+                <div className="space-y-1.5">
+                  <h3 className="text-lg font-medium text-foreground">
+                    {plan.name}
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
                     {plan.description}
                   </p>
                 </div>
 
-                <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-black">₹{plan.price}</span>
-                  <span className={cn(
-                    "text-sm font-medium",
-                    plan.popular ? "text-indigo-200" : "text-slate-500 dark:text-slate-400"
-                  )}>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-serif text-5xl font-normal tracking-tight text-foreground">
+                    ₹{plan.price}
+                  </span>
+                  <span className="font-mono text-[11px] text-muted-foreground">
                     one-time
                   </span>
                 </div>
 
-                <div className={cn(
-                  "flex items-center gap-3 p-3 rounded-lg border",
-                  plan.popular 
-                    ? "bg-indigo-900/50 border-indigo-700/50 text-indigo-100" 
-                    : "bg-slate-50 border-slate-100 text-slate-700 dark:bg-slate-800/40 dark:border-slate-700/50 dark:text-slate-350"
-                )}>
-                  
-                  <div>
-                    <div className="text-sm font-bold">{plan.credits} Credits</div>
-                    <div className="text-[10px] uppercase font-bold tracking-wider opacity-80">
-                      ₹{(plan.price / plan.credits).toFixed(1)} / credit
-                    </div>
-                  </div>
+                <div className="flex items-center justify-between rounded-md border border-border bg-background px-3.5 py-2.5">
+                  <span className="font-mono text-xs font-medium text-foreground">
+                    {plan.credits} Credits
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    ₹{(plan.price / plan.credits).toFixed(1)} / credit
+                  </span>
                 </div>
 
-                <ul className="space-y-3.5 border-t pt-6 border-slate-200 dark:border-slate-800">
+                <ul className="space-y-3 border-t border-border pt-5">
                   {plan.features.map((feature, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <Check className={cn(
-                        "w-4 h-4 mt-0.5 shrink-0",
-                        plan.popular ? "text-indigo-300" : "text-emerald-500"
-                      )} />
-                      <span className="text-sm leading-tight">{feature}</span>
+                    <li key={index} className="flex items-start gap-2.5">
+                      <Check
+                        className={cn(
+                          "h-4 w-4 mt-0.5 shrink-0",
+                          plan.popular ? "text-primary" : "text-muted-foreground"
+                        )}
+                      />
+                      <span className="text-xs leading-relaxed text-muted-foreground">
+                        {feature}
+                      </span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-8">
+              <div className="mt-8 pt-2">
                 <Button
-                  className={cn(
-                    "w-full py-6 font-bold text-sm tracking-wide rounded-xl cursor-pointer transition-all",
-                    plan.popular
-                      ? "bg-white text-indigo-950 hover:bg-slate-100 border-none"
-                      : "bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-700"
-                  )}
+                  variant={plan.popular ? "default" : "outline"}
+                  className="w-full"
                   disabled={loadingPlan !== null}
                   onClick={() => handlePayment(plan.id, plan.price)}
                 >
                   {loadingPlan === plan.id ? (
-                    <span className="flex items-center gap-2">
-                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-current" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                      </svg>
+                    <>
+                      <Spinner className="h-4 w-4" />
                       Processing...
-                    </span>
+                    </>
                   ) : (
-                    <span className="flex items-center justify-center gap-2">
-                      <CreditCard className="w-4 h-4" />
+                    <>
+                      <CreditCard className="h-4 w-4" />
                       Buy {plan.credits} Credits
-                    </span>
+                    </>
                   )}
                 </Button>
               </div>
@@ -275,12 +255,9 @@ function SubscriptionPage() {
           ))}
         </div>
 
-        {/* Security & Money Back Section */}
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-8 pt-8 border-t border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-sm">
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck className="w-5 h-5 text-emerald-500" />
-            Secure payment 
-          </div>
+        <div className="flex items-center justify-center gap-2 pt-6 border-t border-border font-mono text-[11px] text-muted-foreground">
+          <ShieldCheck className="h-4 w-4 text-primary" />
+          <span>Secure payment powered by Razorpay</span>
         </div>
       </div>
     </>

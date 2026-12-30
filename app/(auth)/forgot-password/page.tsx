@@ -8,7 +8,6 @@ import { ArrowLeft, Mail } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Turnstile } from "@/components/ui/turnstile";
 
 export default function page() {
@@ -38,103 +37,83 @@ export default function page() {
 
   if (submitted) {
     return (
-      <div className="flex w-full items-center justify-center p-4">
-        <div className="w-full max-w-[400px] space-y-8">
-          <div className="flex flex-col items-center space-y-2 text-center">
-            <div className="mx-auto w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-2">
-              <Mail className="h-6 w-6 text-green-600 dark:text-green-400" />
-            </div>
-            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-              Check your email
+      <div className="w-full max-w-[400px]">
+        <div className="rounded-lg border border-border bg-card p-6 sm:p-8 space-y-6 text-center">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-primary">
+            <Mail className="h-5 w-5" />
+          </div>
+          <div className="space-y-2">
+            <h1 className="font-serif text-3xl font-normal tracking-[-0.02em] text-foreground">
+              Check your <em className="italic">email</em>
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              We've sent a password reset link to <span className="font-medium text-slate-900 dark:text-white">{email}</span>.
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              We&apos;ve sent a password reset link to{" "}
+              <span className="font-medium text-foreground">{email}</span>.
             </p>
           </div>
-          
-          <div className="space-y-6">
-            <div className="text-center text-sm text-slate-500 dark:text-slate-400">
-              <p>
-                Didn't receive the email? Check your spam filter or{" "}
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="font-medium text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors bg-transparent border-none p-0 cursor-pointer"
-                >
-                  try another email address
-                </button>
-                .
-              </p>
-            </div>
-            
-            <div className="pt-2">
-              <Button 
-                variant="outline" 
-                asChild 
-                className="w-full h-11 rounded-xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm"
-              >
-                <Link href="/sign-in">Return to Sign In</Link>
-              </Button>
-            </div>
-          </div>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Didn&apos;t receive the email? Check your spam folder or{" "}
+            <button
+              type="button"
+              onClick={() => setSubmitted(false)}
+              className="text-foreground underline underline-offset-4 hover:text-primary transition-colors cursor-pointer"
+            >
+              try another address
+            </button>
+            .
+          </p>
+          <Button variant="outline" asChild className="w-full">
+            <Link href="/sign-in">Return to Sign In</Link>
+          </Button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex w-full items-center justify-center p-4">
-      <div className="w-full max-w-[400px] space-y-8">
-        <div className="flex flex-col items-center space-y-2 text-center">
-          <div className="flex items-center gap-1 mb-2">
-            <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-              FrameFlow<span className="text-blue-500">.</span>
-            </h1>
-          </div>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+    <div className="w-full max-w-[400px]">
+      <div className="rounded-lg border border-border bg-card p-6 sm:p-8 space-y-6">
+        <div className="space-y-1.5 text-center">
+          <h1 className="font-serif text-4xl font-normal tracking-[-0.02em] text-foreground">
+            Reset <em className="italic">password</em>
+          </h1>
+          <p className="text-sm text-muted-foreground">
             Enter your email to receive a reset link
           </p>
         </div>
 
-        <div className="space-y-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="email" className="text-xs font-semibold text-slate-700 dark:text-slate-300 ml-1">Email address</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="h-11 rounded-xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 focus:ring-blue-500 focus:border-blue-500 shadow-sm"
-              />
-            </div>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="email">Email address</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
 
+          <div className="overflow-x-auto">
             <Turnstile onVerify={setTurnstileToken} />
-            
-            <div className="pt-2">
-              <Button 
-                type="submit" 
-                className="w-full h-11 rounded-xl text-slate-900 dark:text-slate-100 text-white dark:text-black font-medium shadow-sm transition-all" 
-                disabled={loading}
-              >
-                {loading ? "Sending link..." : "Send Reset Link"}
-              </Button>
-            </div>
-          </form>
+          </div>
 
-          <p className="text-center text-sm text-slate-500 dark:text-slate-400">
-            <Link 
-              href="/sign-in" 
-              className="inline-flex items-center font-medium text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Sign In
-            </Link>
-          </p>
-        </div>
+          <Button type="submit" className="w-full" disabled={loading}>
+            {loading ? "Sending link..." : "Send Reset Link"}
+          </Button>
+        </form>
       </div>
+
+      <p className="mt-5 text-center">
+        <Link
+          href="/sign-in"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to Sign In
+        </Link>
+      </p>
     </div>
   );
 }

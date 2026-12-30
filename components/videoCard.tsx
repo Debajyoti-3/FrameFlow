@@ -16,7 +16,6 @@ import { Video } from "@/types";
 import { getCldImageUrl, getCldVideoUrl } from "next-cloudinary";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 interface VideoCardProps {
   video: Video;
@@ -96,26 +95,26 @@ const VideoCard: React.FC<VideoCardProps> = ({ video, onDownload }) => {
 
   return (
     <Card
-      className="overflow-hidden hover:shadow-lg transition-all duration-300 group"
+      className="overflow-hidden transition-colors hover:border-foreground/20 group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <div
-        className="aspect-video relative bg-slate-100 overflow-hidden cursor-pointer"
-        onClick={()=>handleVideoClick(video.publicId)}
+        className="aspect-video relative bg-muted overflow-hidden cursor-pointer border-b border-border"
+        onClick={() => handleVideoClick(video.publicId)}
       >
         {videoClicked && ClickedPublicId ? (
-          <div onClick={(e) => e.stopPropagation()}>
-            <CldVideoPlayer 
-              width="1920" 
-              height="1080" 
+          <div onClick={(e) => e.stopPropagation()} className="w-full h-full">
+            <CldVideoPlayer
+              width="1920"
+              height="1080"
               src={ClickedPublicId}
             />
           </div>
         ) : isHovered ? (
           previewError ? (
-            <div className="w-full h-full flex items-center justify-center bg-slate-200">
-              <p className="text-sm text-slate-500">Preview not available</p>
+            <div className="w-full h-full flex items-center justify-center bg-muted">
+              <p className="font-mono text-xs text-muted-foreground">Preview unavailable</p>
             </div>
           ) : (
             <video
@@ -131,63 +130,71 @@ const VideoCard: React.FC<VideoCardProps> = ({ video, onDownload }) => {
           <img
             src={getThumbnailUrl(video.publicId)}
             alt={video.title}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
         )}
-        <div className="absolute bottom-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-medium text-slate-900 flex items-center gap-1 shadow-sm">
-          <Clock size={14} />
+        <div className="absolute bottom-2.5 right-2.5 bg-background/90 backdrop-blur-xs border border-border px-2 py-0.5 rounded-sm font-mono text-[11px] font-medium text-foreground flex items-center gap-1">
+          <Clock size={12} className="text-muted-foreground" />
           {formatDuration(video.duration)}
         </div>
       </div>
-      <CardContent className="p-5">
-        <h3 className="font-semibold text-lg text-slate-900 dark:text-white mb-2 line-clamp-1">
-          {video.title}
-        </h3>
-        {video.description && (
-          <p className="text-sm text-slate-600 mb-3 line-clamp-2">
-            {video.description}
-          </p>
-        )}
-        <p className="text-xs text-slate-500 mb-4">
-          Uploaded {formatRelativeTime(video.createdAt)}
-        </p>
-        <div className="grid grid-cols-2 gap-4 mb-4">
-          <div className="flex items-start gap-2 p-2 bg-slate-50 rounded-lg">
-            <FileUp size={16} className="text-slate-600 mt-0.5 shrink-0" />
+      <CardContent className="p-4 space-y-4">
+        <div className="space-y-1">
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="font-medium text-[15px] text-foreground leading-snug line-clamp-1">
+              {video.title}
+            </h3>
+            <span className="shrink-0 font-mono text-[10px] text-muted-foreground pt-0.5">
+              {formatRelativeTime(video.createdAt)}
+            </span>
+          </div>
+          {video.description && (
+            <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+              {video.description}
+            </p>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 divide-x divide-border rounded-md border border-border bg-background">
+          <div className="flex items-center gap-2 px-3 py-2">
+            <FileUp size={13} className="text-muted-foreground shrink-0" />
             <div className="min-w-0">
-              <div className="text-xs font-medium text-slate-500">Original</div>
-              <div className="text-sm font-semibold text-slate-900">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                Original
+              </div>
+              <div className="font-mono text-xs font-medium text-foreground truncate">
                 {formatSize(Number(video.originalSize))}
               </div>
             </div>
           </div>
-          <div className="flex items-start gap-2 p-2 bg-slate-50 rounded-lg">
-            <FileDown size={16} className="text-slate-600 mt-0.5 shrink-0" />
+          <div className="flex items-center gap-2 px-3 py-2">
+            <FileDown size={13} className="text-primary shrink-0" />
             <div className="min-w-0">
-              <div className="text-xs font-medium text-slate-500">
-                Compressed
+              <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                Output
               </div>
-              <div className="text-sm font-semibold text-slate-900">
+              <div className="font-mono text-xs font-medium text-foreground truncate">
                 {formatSize(Number(video.compressedSize))}
               </div>
             </div>
           </div>
         </div>
-        <div className="flex justify-between items-center pt-4 border-t border-slate-200">
-          <div className="text-sm">
-            <span className="text-slate-600">Compression: </span>
-            <span className="font-semibold text-slate-900 dark:text-white">
+
+        <div className="flex justify-between items-center pt-1">
+          <div className="font-mono text-xs">
+            <span className="text-muted-foreground">Saved </span>
+            <span className="font-medium text-primary">
               {compressionPercentage}%
             </span>
           </div>
           <Button
             size="sm"
+            variant="outline"
             onClick={() =>
               onDownload(getFullVideoUrl(video.publicId), video.title)
             }
-            className="cursor-pointer"
           >
-            <Download size={16} className="mr-1" />
+            <Download size={14} />
             Download
           </Button>
         </div>

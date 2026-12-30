@@ -6,12 +6,12 @@ export default function Page() {
   return (
     <Suspense
       fallback={
-        <div className="flex items-center justify-center min-h-[60vh] w-full">
-        <div className="flex flex-col items-center gap-4">
-          <Spinner className="size-12 text-slate-900 dark:text-slate-100"/>
-          <p className="text-slate-600 dark:text-slate-400">Loading...</p>
+        <div className="flex items-center justify-center min-h-[40vh] w-full">
+          <div className="flex flex-col items-center gap-3">
+            <Spinner className="size-6 text-muted-foreground" />
+            <p className="font-mono text-xs text-muted-foreground">Loading...</p>
+          </div>
         </div>
-      </div>
       }
     >
       <ResetPasswordClient />

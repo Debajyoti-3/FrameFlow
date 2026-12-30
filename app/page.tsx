@@ -4,60 +4,73 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { 
-  ImageIcon, 
-  VideoIcon, 
-  Share2Icon, 
-  Sparkles, 
-  Eraser, 
-  Wand2, 
-  ArrowRight, 
-  ShieldCheck, 
-  Heart, 
+import { BrandMark } from "@/components/brand-mark";
+import { ProductShowcase } from "@/components/landing/product-showcase";
+import {
+  ImageIcon,
+  VideoIcon,
+  Share2Icon,
+  Sparkles,
+  Eraser,
+  ArrowRight,
+  ShieldCheck,
   Coins,
-  User
+  Menu,
+  X,
 } from "lucide-react";
 import { ModeToggle } from "@/components/theme-toggle";
-import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect";
 import axios from "axios";
 
 const featuresList = [
   {
     icon: VideoIcon,
     title: "Video Compressor",
-    description: "Compress video files up to 80% without losing noticeable quality. Adjust resolution, formats, and bitrates instantly."
+    description:
+      "Upload video files up to 15 MB, monitor original versus compressed output sizes, preview clips on hover, and download directly.",
+    href: "/video-upload",
   },
   {
     icon: ImageIcon,
-    title: "AI Background Remover",
-    description: "Remove background from your photos automatically in a single click using high-precision semantic segmentation."
+    title: "Background Remover",
+    description:
+      "Remove image backgrounds in a single step and compare the isolated result alongside the original before downloading.",
+    href: "/remove-bg",
   },
   {
     icon: Eraser,
-    title: "AI Background Changer",
-    description: "Instantly swap backgrounds with professional solid colors, modern office backdrops, or custom environment images."
+    title: "Background Changer",
+    description:
+      "Swap removed image backgrounds with any custom solid color using a live hex picker and side-by-side preview.",
+    href: "/bg-change",
   },
   {
     icon: Sparkles,
     title: "Smart Image Enhancer",
-    description: "Upscale, denoise, and sharpen low-quality or blurry pictures. Turn old memory snapshots into high-definition assets."
+    description:
+      "Automatically tag uploaded photos and fine-tune brightness, contrast, saturation, warmth, sharpness, and blur.",
+    href: "/smart-enhance",
   },
   {
     icon: Share2Icon,
-    title: "Social Share Optimizer",
-    description: "Reformat and crop videos or images to perfectly fit Instagram, YouTube, TikTok, LinkedIn, and Facebook specs."
+    title: "Social Share Crop",
+    description:
+      "Reformat images to exact aspect ratios for Instagram, TikTok, YouTube, Twitter, Facebook, LinkedIn, Pinterest, and Discord.",
+    href: "/social-share",
   },
   {
     icon: Coins,
-    title: "Flexible Credit System",
-    description: "Only pay for what you process. Get free starter credits on sign-up, with affordable top-up packages as you scale."
-  }
+    title: "Credit-Based Access",
+    description:
+      "Track available and used credits from your dashboard and top up with one-time credit packages when you need more capacity.",
+    href: "/subscription",
+  },
 ];
 
 function LandingPage() {
   const router = useRouter();
   const [user, setUser] = useState<any>(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const checkUser = async () => {
@@ -76,210 +89,425 @@ function LandingPage() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-linear-to-br from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 text-slate-900 dark:text-slate-105 flex flex-col justify-between">
-      {/* Background Ripple & Blur Glows */}
-      <div className="absolute top-0 left-0 w-full h-[80vh] z-0 pointer-events-none overflow-hidden">
-        <BackgroundRippleEffect rows={15} cols={70} />
-        <div className="absolute top-[20%] left-[20%] w-72 h-72 bg-indigo-500/10 dark:bg-indigo-500/5 rounded-full blur-3xl" />
-        <div className="absolute top-[40%] right-[10%] w-80 h-80 bg-blue-500/10 dark:bg-blue-500/5 rounded-full blur-3xl" />
-      </div>
-
-      {/* Navbar */}
-      <header className="relative z-30 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
-            <Link href="/" className="flex items-center gap-2">
-              <h1 className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
-                FrameFlow<span className="text-indigo-500">.</span>
-              </h1>
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <header className="sticky top-0 z-30 w-full border-b border-border bg-background/90 backdrop-blur-xs">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-14 items-center justify-between gap-4">
+            <Link href="/" className="flex items-center">
+              <BrandMark size="sm" />
             </Link>
 
-            {/* Middle nav links - hidden on mobile */}
-            <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-400">
-              <a href="#features" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Features</a>
-              <Link href="/subscription" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Pricing</Link>
-              <Link href="/dashboard" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Dashboard</Link>
+            <nav className="hidden md:flex items-center gap-7 font-mono text-xs text-muted-foreground">
+              <a
+                href="#showcase"
+                className="hover:text-foreground transition-colors"
+              >
+                Workspace
+              </a>
+              <a
+                href="#features"
+                className="hover:text-foreground transition-colors"
+              >
+                Features
+              </a>
+              <Link
+                href="/subscription"
+                className="hover:text-foreground transition-colors"
+              >
+                Pricing
+              </Link>
+              <Link
+                href="/dashboard"
+                className="hover:text-foreground transition-colors"
+              >
+                Dashboard
+              </Link>
             </nav>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
               <ModeToggle />
-              {!checkingAuth && (
-                user ? (
+              {!checkingAuth &&
+                (user ? (
                   <Button
+                    size="sm"
                     onClick={() => router.push("/dashboard")}
-                    className="cursor-pointer bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200 font-semibold shadow-sm transition-all rounded-full px-4"
+                    className="hidden sm:inline-flex"
+                  >
+                    Dashboard
+                  </Button>
+                ) : (
+                  <>
+                    <Link
+                      href="/sign-in"
+                      className="hidden sm:inline-flex h-8 items-center px-3 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      Sign In
+                    </Link>
+                    <Button
+                      size="sm"
+                      onClick={() => router.push("/sign-up")}
+                      className="hidden sm:inline-flex"
+                    >
+                      Get Started
+                    </Button>
+                  </>
+                ))}
+              <Button
+                variant="outline"
+                size="icon"
+                className="md:hidden h-9 w-9"
+                aria-label="Toggle navigation menu"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+              >
+                {mobileMenuOpen ? (
+                  <X className="h-4 w-4" />
+                ) : (
+                  <Menu className="h-4 w-4" />
+                )}
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-border bg-card px-4 py-4 space-y-3">
+            <nav className="flex flex-col space-y-2 font-mono text-xs text-muted-foreground">
+              <a
+                href="#showcase"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-foreground transition-colors"
+              >
+                Workspace
+              </a>
+              <a
+                href="#features"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-foreground transition-colors"
+              >
+                Features
+              </a>
+              <Link
+                href="/subscription"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-foreground transition-colors"
+              >
+                Pricing
+              </Link>
+              <Link
+                href="/dashboard"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-foreground transition-colors"
+              >
+                Dashboard
+              </Link>
+            </nav>
+            {!checkingAuth && (
+              <div className="pt-3 border-t border-border flex flex-col gap-2">
+                {user ? (
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      router.push("/dashboard");
+                    }}
                   >
                     Go to Dashboard
                   </Button>
                 ) : (
                   <>
-                    <Link href="/sign-in" className="text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hidden sm:block">
-                      Sign In
-                    </Link>
                     <Button
-                      onClick={() => router.push("/sign-up")}
-                      className="cursor-pointer bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200 font-semibold shadow-sm transition-all rounded-full px-4"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        router.push("/sign-in");
+                      }}
+                    >
+                      Sign In
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        router.push("/sign-up");
+                      }}
                     >
                       Get Started
                     </Button>
                   </>
-                )
-              )}
-            </div>
+                )}
+              </div>
+            )}
           </div>
-        </div>
+        )}
       </header>
 
-      {/* Main Content */}
-      <main className="relative z-10 flex-1">
-        {/* Hero Section */}
-        <section className="px-4 py-20 sm:py-28 text-center max-w-5xl mx-auto space-y-8">
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold tracking-wide uppercase border border-indigo-500/20">
-              AI-Powered Media Processing Suite
+      <main className="flex-1">
+        <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-20 pb-14 sm:pt-28 sm:pb-20 text-center">
+          <div className="mx-auto max-w-3xl space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              Image &amp; video processing workspace
             </div>
-            <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 max-w-4xl mx-auto leading-[1.1]">
-              Enhance, Compress & Crop Your Media Instantly
+
+            <h1 className="font-serif font-normal tracking-[-0.025em] leading-[1.03] text-foreground text-5xl sm:text-7xl lg:text-[84px]">
+              Transform your media.
+              <br />
+              <em className="italic text-foreground">Elevate your creativity.</em>
             </h1>
-            <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto font-medium">
-              Transform raw images and video files in seconds. Leverage our advanced AI suite to scale, remove backgrounds, and share automatically.
+
+            <p className="mx-auto max-w-xl text-base sm:text-[17px] leading-relaxed text-muted-foreground">
+              FrameFlow brings powerful image and video transformation tools into
+              one calm workspace. Enhance, crop, remove backgrounds, and
+              compress media effortlessly.
             </p>
-          </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-2">
-            <Button
-              size="lg"
-              onClick={() => router.push(user ? "/dashboard" : "/sign-up")}
-              className="text-base px-8 py-6 rounded-2xl cursor-pointer bg-indigo-600 text-white hover:bg-indigo-700 shadow-lg shadow-indigo-500/15 dark:shadow-indigo-900/30 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2"
-            >
-              Start Processing Free
-              <ArrowRight className="w-5 h-5" />
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => router.push("/subscription")}
-              className="text-base px-8 py-6 rounded-2xl cursor-pointer border-slate-300 text-slate-800 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-900 bg-white/50 dark:bg-slate-900/50"
-            >
-              View Pricing Plans
-            </Button>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <Button
+                size="lg"
+                onClick={() => router.push(user ? "/dashboard" : "/sign-up")}
+                className="w-full sm:w-auto"
+              >
+                {user ? "Open Dashboard" : "Start Processing Free"}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => router.push("/subscription")}
+                className="w-full sm:w-auto"
+              >
+                View Pricing Plans
+              </Button>
+            </div>
           </div>
-
-          
         </section>
 
-        {/* Feature Grid Section */}
-        <section id="features" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-200 dark:border-slate-800 space-y-12">
-          <div className="text-center space-y-3">
-            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
-              Equipped with Next-Gen Media Tools
+        <section
+          id="showcase"
+          className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28"
+        >
+          <ProductShowcase />
+        </section>
+
+        <section
+          id="features"
+          className="border-t border-border bg-card py-20 sm:py-28"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="max-w-2xl space-y-3">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Capabilities
+              </p>
+              <h2 className="font-serif font-normal text-4xl sm:text-5xl tracking-[-0.02em] leading-[1.08] text-foreground">
+                Every essential media tool,{" "}
+                <em className="italic">unified in one studio.</em>
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Designed for creators and teams who want direct controls, clean
+                previews, and predictable exports without switching between apps.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-lg overflow-hidden">
+              {featuresList.map((feature) => {
+                const Icon = feature.icon;
+                return (
+                  <Link
+                    key={feature.title}
+                    href={feature.href}
+                    className="group bg-card p-6 sm:p-7 transition-colors hover:bg-background flex flex-col justify-between gap-6"
+                  >
+                    <div className="space-y-4">
+                      <div className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors group-hover:border-primary/40 group-hover:text-primary">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <div className="space-y-2">
+                        <h3 className="text-base font-medium text-foreground">
+                          {feature.title}
+                        </h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {feature.description}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground group-hover:text-primary transition-colors">
+                      Open tool
+                      <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-border bg-background">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-0 sm:divide-x divide-border">
+            <div className="sm:pr-8 space-y-1.5">
+              <div className="font-serif text-3xl sm:text-4xl text-foreground">
+                15 MB
+              </div>
+              <div className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Direct video upload &amp; compression
+              </div>
+            </div>
+            <div className="sm:px-8 space-y-1.5">
+              <div className="font-serif text-3xl sm:text-4xl text-foreground">
+                25+ Presets
+              </div>
+              <div className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Social media crop dimensions
+              </div>
+            </div>
+            <div className="sm:pl-8 space-y-1.5">
+              <div className="font-serif text-3xl sm:text-4xl text-foreground">
+                Pay as you go
+              </div>
+              <div className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                One-time credit top-up packages
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-border bg-card py-20 sm:py-24">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <h2 className="font-serif font-normal text-4xl sm:text-5xl tracking-[-0.02em] leading-[1.08] text-foreground">
+              Ready to streamline your{" "}
+              <em className="italic">media workflow?</em>
             </h2>
-            <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto text-sm">
-              Process video assets and image files in a unified workspace. Clean, fast, and completely powered by artificial intelligence.
+            <p className="mx-auto max-w-lg text-sm sm:text-base text-muted-foreground leading-relaxed">
+              Create your account to start uploading, enhancing, cropping, and
+              compressing assets from a single workspace.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
-            {featuresList.map((feature, idx) => {
-              const Icon = feature.icon;
-              return (
-                <div 
-                  key={idx} 
-                  className="group relative p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-slate-300/80 dark:hover:border-slate-700/80"
-                >
-                  <div className="p-3 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl w-fit mb-4 transition-colors group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/40">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">{feature.title}</h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{feature.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Stats Section */}
-        <section className="bg-slate-100/40 dark:bg-slate-950/20 py-16 border-t border-b border-slate-200 dark:border-slate-850">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
-            <div className="space-y-1">
-              <div className="text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">80%</div>
-              <div className="text-xs uppercase font-bold text-slate-500 tracking-wider">Average Video Compression</div>
-            </div>
-            <div className="space-y-1 border-t sm:border-t-0 sm:border-l sm:border-r border-slate-200 dark:border-slate-800 py-6 sm:py-0">
-              <div className="text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">Instant</div>
-              <div className="text-xs uppercase font-bold text-slate-500 tracking-wider">AI Background Removal</div>
-            </div>
-            <div className="space-y-1">
-              <div className="text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">4K Upscaling</div>
-              <div className="text-xs uppercase font-bold text-slate-500 tracking-wider">Smart Resolution Enhancer</div>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <Button
+                size="lg"
+                onClick={() => router.push(user ? "/dashboard" : "/sign-up")}
+                className="w-full sm:w-auto"
+              >
+                {user ? "Go to Dashboard" : "Get Started Free"}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => router.push("/subscription")}
+                className="w-full sm:w-auto"
+              >
+                Explore Credits
+              </Button>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-30 border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {/* Column 1: Brand & Info */}
-            <div className="space-y-4 text-left">
-              <Link href="/" className="flex items-center gap-2">
-                <span className="text-lg font-black tracking-tight text-slate-900 dark:text-white">
-                  FrameFlow<span className="text-indigo-500">.</span>
-                </span>
+      <footer className="border-t border-border bg-background py-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="space-y-3">
+              <Link href="/" className="inline-flex">
+                <BrandMark size="sm" />
               </Link>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Transform your media workflows with AI-driven compression, resolution upscaling, social exports, and background removal tools.
+              <p className="text-xs text-muted-foreground leading-relaxed max-w-[220px]">
+                Image and video transformation workspace for creators and teams.
               </p>
             </div>
 
-            {/* Column 2: Tools Links */}
-            <div className="space-y-3 text-left">
-              <h4 className="text-xs uppercase font-bold text-slate-900 dark:text-white tracking-wider">Media Tools</h4>
-              <ul className="space-y-2 text-xs text-slate-500 dark:text-slate-400">
-                <li><Link href="/video-upload" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Video Compressor</Link></li>
-                <li><Link href="/remove-bg" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Background Remover</Link></li>
-                <li><Link href="/bg-change" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Background Changer</Link></li>
-                <li><Link href="/smart-enhance" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Smart Enhancer</Link></li>
-                <li><Link href="/social-share" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Social Share Crop</Link></li>
-              </ul>
-            </div>
-
-            {/* Column 3: Platform Links */}
-            <div className="space-y-3 text-left">
-              <h4 className="text-xs uppercase font-bold text-slate-900 dark:text-white tracking-wider">Platform</h4>
-              <ul className="space-y-2 text-xs text-slate-500 dark:text-slate-400">
-                <li><Link href="/dashboard" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">My Dashboard</Link></li>
-                <li><Link href="/subscription" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Pricing Packages</Link></li>
-                <li><Link href="/profile-page" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Profile Settings</Link></li>
-                <li><Link href="/contact" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Get Support</Link></li>
-              </ul>
-            </div>
-
-            {/* Column 4: Contact/Legal */}
-            <div className="space-y-3 text-left">
-              <h4 className="text-xs uppercase font-bold text-slate-900 dark:text-white tracking-wider">Contact & Trust</h4>
-              <ul className="space-y-2 text-xs text-slate-500 dark:text-slate-400">
-                <li className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                  Secure SSL payments
+            <div className="space-y-3">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-foreground">
+                Media Tools
+              </h4>
+              <ul className="space-y-2 text-xs text-muted-foreground">
+                <li>
+                  <Link href="/video-upload" className="hover:text-foreground transition-colors">
+                    Video Compressor
+                  </Link>
                 </li>
-                <li>Support Email: <a href="mailto:support@frameflow.app" className="hover:text-indigo-500 transition-colors">support@frameflow.app</a></li>
+                <li>
+                  <Link href="/remove-bg" className="hover:text-foreground transition-colors">
+                    Background Remover
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/bg-change" className="hover:text-foreground transition-colors">
+                    Background Changer
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/smart-enhance" className="hover:text-foreground transition-colors">
+                    Smart Enhancer
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/social-share" className="hover:text-foreground transition-colors">
+                    Social Share Crop
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-foreground">
+                Platform
+              </h4>
+              <ul className="space-y-2 text-xs text-muted-foreground">
+                <li>
+                  <Link href="/dashboard" className="hover:text-foreground transition-colors">
+                    My Dashboard
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/subscription" className="hover:text-foreground transition-colors">
+                    Pricing Packages
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/profile-page" className="hover:text-foreground transition-colors">
+                    Profile Settings
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="hover:text-foreground transition-colors">
+                    Get Support
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-foreground">
+                Trust &amp; Contact
+              </h4>
+              <ul className="space-y-2 text-xs text-muted-foreground">
+                <li className="flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <span>Secure SSL payments</span>
+                </li>
+                <li>
+                  <a
+                    href="mailto:support@frameflow.app"
+                    className="hover:text-foreground transition-colors"
+                  >
+                    support@frameflow.app
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
 
-          {/* Bottom Row */}
-          <div className="border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-            <div className="flex items-center gap-1">
-              <span>© {new Date().getFullYear()} FrameFlow. All rights reserved. Made with</span>
-              <Heart className="w-3 h-3 text-red-500 fill-current" />
-              <span>for media creators.</span>
-            </div>
-            
-            <div className="flex gap-4">
-              <a href="/legal" className="hover:underline">Privacy Policy</a>
-              <a href="/legal" className="hover:underline">Terms of Service</a>
+          <div className="border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-muted-foreground">
+            <span>
+              © {new Date().getFullYear()} FrameFlow. All rights reserved.
+            </span>
+            <div className="flex gap-5">
+              <Link href="/legal" className="hover:text-foreground transition-colors">
+                Privacy Policy
+              </Link>
+              <Link href="/legal" className="hover:text-foreground transition-colors">
+                Terms of Service
+              </Link>
             </div>
           </div>
         </div>
@@ -289,4 +517,3 @@ function LandingPage() {
 }
 
 export default LandingPage;
-

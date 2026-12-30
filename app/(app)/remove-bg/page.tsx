@@ -17,8 +17,6 @@ import { Spinner } from "@/components/ui/spinner";
 import { toast } from "sonner";
 import { UploadIcon, DownloadIcon, ImageIcon } from "lucide-react";
 
-
-
 const FILE_MAX_SIZE = 10 * 1024 * 1024;
 
 export default function page() {
@@ -96,81 +94,136 @@ export default function page() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">
-          Background Remover
+    <div className="space-y-8">
+      <div className="space-y-1.5 pb-6 border-b border-border">
+        <h1 className="font-serif text-4xl sm:text-5xl font-normal tracking-[-0.02em] text-foreground">
+          Background <em className="italic">remover</em>
         </h1>
-        <p className="text-slate-600 dark:text-slate-400 mt-1">
-          Remove your images' background easily with FrameFlow
+        <p className="text-sm text-muted-foreground">
+          Isolate your subject with a transparent background and download ready-to-use cutouts.
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Upload an Image</CardTitle>
-          <CardDescription>
-            Choose an image to remove its background
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-2">
-            <Label htmlFor="image-upload">Choose an image file</Label>
-            <Input
-              id="image-upload"
-              type="file"
-              accept="image/*"
-              onChange={handleFileUpload}
-              className="cursor-pointer"
-            />
-          </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <Card className="lg:col-span-4">
+          <CardHeader>
+            <CardTitle>Upload Source</CardTitle>
+            <CardDescription>
+              Choose an image to remove its background
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="space-y-2">
+              <Label htmlFor="image-upload">Image File (max 10 MB)</Label>
+              <label
+                htmlFor="image-upload"
+                className="flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border bg-background px-4 py-6 text-center cursor-pointer transition-colors hover:border-primary/50 hover:bg-secondary/50"
+              >
+                <UploadIcon className="h-5 w-5 text-muted-foreground" />
+                <span className="text-xs font-medium text-foreground">
+                  Click to choose an image
+                </span>
+                <span className="font-mono text-[10px] text-muted-foreground">
+                  PNG, JPG, WEBP up to 10 MB
+                </span>
+              </label>
+              <Input
+                id="image-upload"
+                type="file"
+                accept="image/*"
+                onChange={handleFileUpload}
+                className="sr-only"
+              />
+            </div>
 
-          {isUploading && (
-            <div className="flex items-center justify-center py-8">
-              <div className="flex flex-col items-center gap-4">
-                <Spinner className="size-8 text-slate-900 dark:text-slate-100" />
-                <p className="text-slate-600 dark:text-slate-400">
+            {isUploading && (
+              <div className="flex items-center gap-3 rounded-md border border-border bg-background px-3.5 py-3">
+                <Spinner className="size-4 text-primary" />
+                <span className="font-mono text-xs text-muted-foreground">
+                  Uploading image...
+                </span>
+              </div>
+            )}
+
+            {uploadedImage && (
+              <Button onClick={handleDownload} className="w-full">
+                <DownloadIcon className="h-4 w-4" />
+                Download Cutout
+              </Button>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card className="lg:col-span-8">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 gap-4 border-b border-border pb-4">
+            <div>
+              <CardTitle>Preview</CardTitle>
+              <CardDescription>
+                Side-by-side comparison of the cutout and original
+              </CardDescription>
+            </div>
+            {uploadedImage && (
+              <Button onClick={handleDownload} size="sm" variant="outline">
+                <DownloadIcon className="h-3.5 w-3.5" />
+                Download
+              </Button>
+            )}
+          </CardHeader>
+          <CardContent className="p-5 sm:p-6">
+            {!uploadedImage && !isUploading && (
+              <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-border bg-background py-24 px-6 text-center">
+                <div className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-card text-muted-foreground mb-3">
+                  <ImageIcon className="h-5 w-5" />
+                </div>
+                <p className="text-sm font-medium text-foreground">
+                  No image uploaded yet
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Upload an image to isolate its subject automatically
+                </p>
+              </div>
+            )}
+
+            {isUploading && !uploadedImage && (
+              <div className="flex flex-col items-center justify-center rounded-md border border-border bg-background py-24 gap-3">
+                <Spinner className="size-6 text-primary" />
+                <p className="font-mono text-xs text-muted-foreground">
                   Uploading image...
                 </p>
               </div>
-            </div>
-          )}
+            )}
 
-          {uploadedImage && (
-            <div className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
-              <div className="space-y-2">
-                <Label htmlFor="format-select">
-                  Select Social Media Format
-                </Label>
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                    Preview
-                  </h3>
-                  <Button onClick={handleDownload} className="mr-2 h-11 w-[100px] cursor-pointer">
-                    <DownloadIcon/>
-                    Download 
-                  </Button>
-                </div>
-                <div className="relative flex justify-center bg-slate-50 dark:bg-slate-800 rounded-lg p-4 border border-slate-200 dark:border-slate-700">
-                  {isTransforming && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-white/80 dark:bg-slate-900/80 rounded-lg z-10">
-                      <div className="flex flex-col items-center gap-3">
-                        <Spinner className="size-8 text-slate-900 dark:text-slate-100" />
-                        <p className="text-sm text-slate-600 dark:text-slate-400">
-                          Transforming image...
-                        </p>
-                      </div>
+            {uploadedImage && (
+              <div className="relative grid grid-cols-1 md:grid-cols-2 gap-5">
+                {isTransforming && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-background/80 backdrop-blur-[1px] rounded-md z-10">
+                    <div className="flex items-center gap-2.5 rounded-md border border-border bg-card px-4 py-2.5">
+                      <Spinner className="size-4 text-primary" />
+                      <p className="font-mono text-xs text-foreground">
+                        Transforming image...
+                      </p>
                     </div>
-                  )}
-                  <div className="max-w-full overflow-auto">
+                  </div>
+                )}
+
+                <div className="space-y-2">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    Background Removed
+                  </div>
+                  <div
+                    className="overflow-hidden rounded-md border border-border"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(45deg, var(--muted) 25%, transparent 25%), linear-gradient(-45deg, var(--muted) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--muted) 75%), linear-gradient(-45deg, transparent 75%, var(--muted) 75%)",
+                      backgroundSize: "16px 16px",
+                      backgroundPosition: "0 0, 0 8px, 8px -8px, -8px 0",
+                    }}
+                  >
                     <CldImage
                       width={1080}
                       height={1080}
                       src={uploadedImage}
-                      sizes="100vw"
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       alt="transformed image"
                       crop="fill"
                       aspectRatio="1:1"
@@ -178,39 +231,35 @@ export default function page() {
                       gravity="auto"
                       ref={imageRef}
                       onLoad={() => setIsTransforming(false)}
-                      className="rounded-lg shadow-sm m-3"
+                      className="w-full h-auto object-contain"
                     />
-                    <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                      Original
-                    </h3>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    Original
+                  </div>
+                  <div className="overflow-hidden rounded-md border border-border bg-background">
                     <CldImage
                       width={1080}
                       height={1080}
                       src={uploadedImage}
-                      sizes="100vw"
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       alt="original image"
                       crop="fill"
                       aspectRatio="1:1"
                       gravity="auto"
                       onLoad={() => setIsTransforming(false)}
-                      className="rounded-lg shadow-sm"
+                      className="w-full h-auto object-contain"
                     />
                   </div>
                 </div>
               </div>
-            </div>
-          )}
-
-          {!uploadedImage && !isUploading && (
-            <div className="flex flex-col items-center justify-center py-12 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-lg">
-              <ImageIcon className="w-12 h-12 text-slate-400 dark:text-slate-500 mb-4" />
-              <p className="text-slate-600 dark:text-slate-400">
-                No image uploaded yet
-              </p>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+            )}
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

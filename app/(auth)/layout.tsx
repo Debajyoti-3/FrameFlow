@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ImageIcon } from "lucide-react";
 import { ModeToggle } from "@/components/theme-toggle";
+import { BrandMark } from "@/components/brand-mark";
 
 export const metadata: Metadata = {
   title: "Authentication - FrameFlow",
@@ -14,37 +14,33 @@ export default function AuthLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col transition-colors duration-300">
-      {/* Header */}
-      <header className="w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            
-            <h1 className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
-              FrameFlow<span className="text-blue-500">.</span>
-            </h1>
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <header className="w-full border-b border-border bg-background/90 backdrop-blur-xs">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+          <Link href="/" className="inline-flex items-center">
+            <BrandMark size="sm" />
           </Link>
           <ModeToggle />
         </div>
       </header>
 
-      {/* Main content */}
-      <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full flex justify-center">
-          {children}
-        </div>
+      <main className="flex-1 flex items-center justify-center px-4 py-12 sm:py-16">
+        <div className="w-full flex justify-center">{children}</div>
       </main>
 
-      {/* Footer */}
-      <footer className="w-full border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            © {new Date().getFullYear()} FrameFlow. All rights reserved.
-          </p>
+      <footer className="w-full border-t border-border py-5">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
+          <span>© {new Date().getFullYear()} FrameFlow. All rights reserved.</span>
+          <div className="flex gap-4">
+            <Link href="/legal" className="hover:text-foreground transition-colors">
+              Terms &amp; Privacy
+            </Link>
+            <Link href="/contact" className="hover:text-foreground transition-colors">
+              Support
+            </Link>
+          </div>
         </div>
       </footer>
     </div>
   );
 }
-
-
